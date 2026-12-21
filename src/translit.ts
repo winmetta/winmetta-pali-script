@@ -108,7 +108,7 @@ export function myanmarToIastRaw(text: string): string {
     text.replace(/[\u200b-\u200d\ufeff\u00ad]/g, ""),
   );
   const regex =
-    /(\u1004\u103a\u1039)?([\u1000-\u1021\u103f])((?:\u1039[\u1000-\u1021])*)([\u103b-\u103e]*)(\u1031)?([\u102d-\u1030\u1032]*)([\u102b\u102c]*)(\u103a)?/g;
+    /(\u1004\u103a\u1039)?([\u1000-\u1021\u103f])((?:\u1039[\u1000-\u1021\u103f])*)([\u103b-\u103e]*)(\u1031)?([\u102d-\u1030\u1032]*)([\u102b\u102c]*)(\u103a)?/g;
   let result = "";
   let position = 0;
   function nonSyllable(span: string): void {

@@ -51,6 +51,11 @@ check: lint secrets-history test build
 secrets:
     gitleaks git --staged --redact
 
+# Compare conversion and validation with a local VRI tipitaka-xml clone (needs `just build`; the text is non-commercial, keep it outside the repo). Optional second argument: file name prefix, such as s01.
+[group('quality')]
+corpus-check path prefix='':
+    node scripts/corpus-check.mjs {{path}} {{prefix}}
+
 # Scan the whole git history for secrets (needs gitleaks).
 [group('quality')]
 secrets-history:

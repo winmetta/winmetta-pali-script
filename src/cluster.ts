@@ -68,7 +68,7 @@ export function renderCluster(consonants: string[], vowel?: string): string {
   if (
     remaining.length >= 2 &&
     remaining.at(-1) === "h" &&
-    ["ñ", "ṇ", "n", "m", "y", "l", "v", "ḷ"].includes(remaining.at(-2)!)
+    ["ñ", "ṇ", "n", "m", "y", "l", "v", "ḷ", "ṅ"].includes(remaining.at(-2)!)
   ) {
     medials.unshift("ှ");
     remaining.pop();
@@ -94,6 +94,11 @@ export function renderCluster(consonants: string[], vowel?: string): string {
     remaining.pop();
   }
   const med = medials.join("");
+  const subscriptS =
+    remaining.length >= 3 &&
+    remaining.at(-1) === "s" &&
+    remaining.at(-2) === "s";
+  if (subscriptS) remaining.splice(-2, 2, "ss");
   let base: string;
   let subs: string;
   if (remaining.join(" ") === "s s" && !prefix) {
@@ -106,17 +111,21 @@ export function renderCluster(consonants: string[], vowel?: string): string {
     base = romanToMyanmar[remaining[0]];
     subs = remaining
       .slice(1)
-      .map((c) => "္" + romanToMyanmar[c])
+      .map((c) => "္" + (c === "ss" ? "ဿ" : romanToMyanmar[c]))
       .join("");
   }
   const cluster = base + subs + med;
   if (vowel === undefined) return prefix + cluster + "်";
   if (vowel in dependentVowels)
     return prefix + cluster + dependentVowels[vowel];
+  // Tall ါ follows ခ ဂ ပ ဝ at the end of the cluster when there is no medial, and the stack ဒ္ဓ.
+  // This is the rule of the Chaṭṭha Saṅgāyana (VRI) Myanmar text: its 10 million words use it
+  // without exception. ဒ and င take the short ာ.
+  const last = subs ? subs.slice(-1) : base;
   const tall =
-    (["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"].includes(base) && !subs && !med) ||
-    (base === "ဒ" && !subs && med === "ွ") ||
-    (base === "ဒ" && ["္ဒ", "္ဓ"].includes(subs) && !med) ||
-    (base === "ဂ" && subs === "္ဂ" && !med);
+    !med &&
+    (["ခ", "ဂ", "ပ", "ဝ"].includes(last) ||
+      subs.endsWith("္ဒ္ဓ") ||
+      (subs === "္ဓ" && base === "ဒ"));
   return prefix + cluster + (vowel === "o" ? "ေ" : "") + (tall ? "ါ" : "ာ");
 }

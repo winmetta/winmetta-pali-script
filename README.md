@@ -35,7 +35,11 @@ validate("fox", "iast");
 
 `validate` checks letters and structure only. For IAST it accepts the Pāḷi alphabet (`ṁ` as well as `ṃ`) plus spaces, digits and punctuation. For Myanmar it accepts the letters Pāḷi uses, requires canonical Unicode mark order, and reports Zawgyi-style or dangling signs, Burmese tone marks (`့` `း`) and letters Pāḷi does not use. It does not look words up, so a made-up word that uses the right letters passes.
 
-Conversion drops letter case and always writes `ṃ`.
+Conversion drops letter case and always writes `ṃ`. The tall `ါ` or short `ာ` follows the Chaṭṭha Saṅgāyana (VRI) Myanmar text: tall after `ခ ဂ ပ ဝ` and the stack `ဒ္ဓ`, short after `ဒ`, `င` and any medial.
+
+### Checked against the Tipiṭaka
+
+`just corpus-check <path to a tipitaka-xml clone>` compares the package with the Myanmar and Roman Tipiṭaka of [VRI](https://github.com/VipassanaTech/tipitaka-xml) (about 10 million words). The text is not in this repository and is licensed for non-commercial use. On 2026-12-21 Myanmar to IAST agreed with VRI's Roman text except for 83 words, and IAST to Myanmar agreed with VRI's Myanmar text except for 128. The differences left are stray Devanagari letters, `§` and similar marks in VRI's own files, and a few misspellings there. `validate` flagged 142 Myanmar paragraphs, almost all for those source problems.
 
 ## Typing
 
