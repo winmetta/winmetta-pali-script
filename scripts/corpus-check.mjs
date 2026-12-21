@@ -101,12 +101,6 @@ for (const f of files) {
       );
       continue;
     }
-    const c = words(
-      iastToMyanmar(ro[i], { strict: false }).replace(
-        /[^\u1000-\u103f ]/g,
-        " ",
-      ),
-    );
     const mw = my[i]
       .replace(/[^\u1000-\u103f]+/g, " ")
       .trim()
