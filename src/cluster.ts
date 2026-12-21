@@ -53,6 +53,11 @@ export const dependentVowels: Record<string, string> = {
   e: "ေ",
 };
 
+/** Consonants that take the tall sign: ခ ဂ င ဒ ပ ဝ (plain င has no printed sample: a maintainer decision). */
+const TALL_BASES = ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"];
+/** The only medial pairs that take the tall sign: ဒွ ခွ ဝှ. Other medials take the short ာ. */
+const TALL_MEDIAL = ["ဒွ", "ခွ", "ဝှ"];
+
 export function renderCluster(consonants: string[], vowel?: string): string {
   const remaining = [...consonants];
   let prefix = "";
@@ -118,9 +123,12 @@ export function renderCluster(consonants: string[], vowel?: string): string {
   if (vowel === undefined) return prefix + cluster + "်";
   if (vowel in dependentVowels)
     return prefix + cluster + dependentVowels[vowel];
-  // Tall ါ follows the top consonant ခ ဂ င ဒ ပ ဝ when there is no medial, whatever is stacked
-  // under it: ခါ ဒါ ပ္ပါ ဒ္ဓါ, but က္ခာ and န္ဓာ. This matches the printed Sixth Synod books
-  // (checked on one Vinaya volume) and the standard Burmese rule; the VRI text differs.
-  const tall = !med && ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"].includes(base);
+  // Tall ါ (ေါ with ေ) or short ာ (ော), following the printed Sixth Synod books (docs/aa-form.md):
+  // the sign takes the form that suits the letter it sits next to. That is the top consonant of a
+  // stack (ဒ္ဓ and ဒ္ဒ tall, က္ခ and မ္ပ short) and the base under a kinzi (င်္ခ tall). A medial makes
+  // it short, except ဒွ ခွ ဝှ. VRI's generated text differs, so it is not the reference.
+  const tall = med
+    ? !subs && TALL_MEDIAL.includes(base + med)
+    : TALL_BASES.includes(base);
   return prefix + cluster + (vowel === "o" ? "ေ" : "") + (tall ? "ါ" : "ာ");
 }

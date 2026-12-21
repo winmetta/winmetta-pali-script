@@ -38,6 +38,11 @@ const files = readdirSync(`${root}/mymr`).filter(
   (f) => f.endsWith(".xml") && (!only || f.startsWith(only)),
 );
 // VRI's tall/short aa differs from the printed books in some places, so that difference is only counted.
+// The cluster (kinzi, consonant, stack, medials, ေ) that ends just before an aa sign.
+const CLUSTER =
+  /(?:င်္)?[\u1000-\u1021\u103f](?:\u1039[\u1000-\u1021\u103f])*[\u103b-\u103e]*\u1031?$/u;
+// Contexts with no printed sample, or too few: the rule there is provisional (docs/aa-form.md).
+const UNTESTED = /^(?:မ္ဓ|ယ္ဓ|ရ္ဓ|ဈ|ဇ္ဈ|ဏ္ဏ|ဋ္ဋ|ဍ္ဍ|င်္ချ|င)(?:ေ)?[ါာ]$/u;
 const aa = (w) => w.replaceAll("ါ", "ာ");
 const stat = {
   aaFormOnly: 0,
@@ -50,7 +55,8 @@ const stat = {
   countMismatchParas: 0,
   romnInvalidParas: 0,
 };
-const issueChars = new Map(),
+const aaCtx = new Map(),
+  issueChars = new Map(),
   m2i = new Map(),
   i2m = new Map(),
   romnChars = new Map();
@@ -127,6 +133,11 @@ for (const f of files) {
         if (rm[k] !== mw[k]) {
           if (aa(rm[k]) === aa(mw[k])) {
             stat.aaFormOnly++;
+            for (let j = 0; j < mw[k].length; j++)
+              if (mw[k][j] !== rm[k][j]) {
+                const ctx = mw[k].slice(0, j).match(CLUSTER)?.[0] ?? "?";
+                bump(aaCtx, `${ctx}${rm[k][j]}`, `VRI ${mw[k][j]}  ${mw[k]}`);
+              }
             continue;
           }
           stat.i2mMismatchWords++;
@@ -144,5 +155,11 @@ const top = (m, n = 40) =>
     .slice(0, n)
     .map(([k, v]) => `${v.n}\t${k}\t${v.ex}`)
     .join("\n");
-const out = `STATS ${JSON.stringify(stat, null, 1)}\n\nMYMR VALIDATE ISSUES (${issueChars.size} kinds)\n${top(issueChars)}\n\nROMN VALIDATE ISSUES\n${top(romnChars)}\n\nMYMR->IAST vs romn (${m2i.size} kinds)\n${top(m2i)}\n\nIAST->MYMR vs mymr (${i2m.size} kinds)\n${top(i2m)}\n`;
+const out = `STATS ${JSON.stringify(stat, null, 1)}\n\nMYMR VALIDATE ISSUES (${issueChars.size} kinds)\n${top(issueChars)}\n\nROMN VALIDATE ISSUES\n${top(romnChars)}\n\nMYMR->IAST vs romn (${m2i.size} kinds)\n${top(m2i)}\n\nTALL/SHORT AA: our form differs from VRI, by context (* = no printed sample; ours then VRI)\n${[
+  ...aaCtx,
+]
+  .sort((x, y) => y[1].n - x[1].n)
+  .slice(0, 60)
+  .map(([k, v]) => `${v.n}\t${UNTESTED.test(k) ? "*" : " "}${k}\t${v.ex}`)
+  .join("\n")}\n\nIAST->MYMR vs mymr (${i2m.size} kinds)\n${top(i2m)}\n`;
 console.log(out);
