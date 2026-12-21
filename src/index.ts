@@ -7,6 +7,14 @@ import { validate } from "./validate.js";
 import type { Issue } from "./validate.js";
 
 export { canonicalizeMyanmar, validate };
+export {
+  IME_ESCAPE,
+  IME_RULES,
+  asciiToIast,
+  asciiToMyanmar,
+  typeKey,
+} from "./ime.js";
+export type { ImeRule } from "./ime.js";
 export type { Issue, IssueCode, ValidationResult } from "./validate.js";
 
 /** Scripts this package handles. */
