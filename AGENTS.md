@@ -13,7 +13,7 @@ This repository holds `@winmetta/pali-script`: transliteration, validation and a
 ## 2. Layout
 
 - `src/`: the TypeScript package. `tests/`: Vitest tests.
-- Related code: `pali-myanmar-dictionaries/packages/pali-text` (private `@winmetta/pali-text`) already converts Myanmar ⇄ IAST and Sinhala. Whether script conversion moves here and the dictionary headword key stays there is not decided yet.
+- Related code: `pali-myanmar-dictionaries/packages/pali-text` (private `@winmetta/pali-text`) already converts Myanmar ⇄ IAST and Sinhala (the IAST ⇄ Myanmar code here was ported from it, with the same tables). Whether script conversion moves here and the dictionary headword key stays there is not decided yet.
 
 ## 3. Commands
 
