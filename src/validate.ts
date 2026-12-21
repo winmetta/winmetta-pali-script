@@ -81,7 +81,7 @@ function validateMyanmar(input: string): ValidationResult {
     const prev = chars[i - 1];
     if (MY_SIGN.test(char)) {
       const afterKinzi = char === "\u1039" && chars[i - 2] === "\u1004";
-      const needsLetter = prev === undefined || !/[\u1000-\u103e]/u.test(prev);
+      const needsLetter = prev === undefined || !/[\u1000-\u103f]/u.test(prev);
       if (needsLetter)
         issues.push({
           code: "misplaced-sign",

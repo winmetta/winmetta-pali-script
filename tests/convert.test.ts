@@ -17,6 +17,7 @@ const PAIRS: [iast: string, myanmar: string][] = [
   ["paññā", "ပညာ"],
   ["kammaṭṭhāna", "ကမ္မဋ္ဌာန"],
   ["dussa", "ဒုဿ"],
+  ["vassāna", "ဝဿာန"],
   ["mettā", "မေတ္တာ"],
   ["brahma", "ဗြဟ္မ"],
   ["tuyhaṃ", "တုယှံ"],
