@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 // Compare this package with the VRI Tipiṭaka: validate the Myanmar and Roman text, then convert
-// each paragraph both ways and compare it with VRI's own other-script text. Needs a local clone of
+// each paragraph both ways and compare it with VRI's own other-script text (the tall or short aa
+// is counted apart: VRI's Myanmar text does not follow the printed books there). Needs a local clone of
 // https://github.com/VipassanaTech/tipitaka-xml with the `mymr` and `romn` folders (the text is
 // licensed for non-commercial use: keep it outside this repository). Run `npm run build` first.
 //   node scripts/corpus-check.mjs <path to tipitaka-xml> [file-name prefix]
@@ -36,7 +37,10 @@ const only = process.argv[3];
 const files = readdirSync(`${root}/mymr`).filter(
   (f) => f.endsWith(".xml") && (!only || f.startsWith(only)),
 );
+// VRI's tall/short aa differs from the printed books in some places, so that difference is only counted.
+const aa = (w) => w.replaceAll("ါ", "ာ");
 const stat = {
+  aaFormOnly: 0,
   files: 0,
   paras: 0,
   words: 0,
@@ -121,6 +125,10 @@ for (const f of files) {
     if (rm.length === mw.length)
       for (let k = 0; k < rm.length; k++) {
         if (rm[k] !== mw[k]) {
+          if (aa(rm[k]) === aa(mw[k])) {
+            stat.aaFormOnly++;
+            continue;
+          }
           stat.i2mMismatchWords++;
           bump(i2m, `${rm[k]} <> ${mw[k]}`, `${f}#${i}`);
         }

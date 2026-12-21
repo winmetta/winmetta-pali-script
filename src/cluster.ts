@@ -118,14 +118,9 @@ export function renderCluster(consonants: string[], vowel?: string): string {
   if (vowel === undefined) return prefix + cluster + "်";
   if (vowel in dependentVowels)
     return prefix + cluster + dependentVowels[vowel];
-  // Tall ါ follows ခ ဂ ပ ဝ at the end of the cluster when there is no medial, and the stack ဒ္ဓ.
-  // This is the rule of the Chaṭṭha Saṅgāyana (VRI) Myanmar text: its 10 million words use it
-  // without exception. ဒ and င take the short ာ.
-  const last = subs ? subs.slice(-1) : base;
-  const tall =
-    !med &&
-    (["ခ", "ဂ", "ပ", "ဝ"].includes(last) ||
-      subs.endsWith("္ဒ္ဓ") ||
-      (subs === "္ဓ" && base === "ဒ"));
+  // Tall ါ follows the top consonant ခ ဂ င ဒ ပ ဝ when there is no medial, whatever is stacked
+  // under it: ခါ ဒါ ပ္ပါ ဒ္ဓါ, but က္ခာ and န္ဓာ. This matches the printed Sixth Synod books
+  // (checked on one Vinaya volume) and the standard Burmese rule; the VRI text differs.
+  const tall = !med && ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"].includes(base);
   return prefix + cluster + (vowel === "o" ? "ေ" : "") + (tall ? "ါ" : "ာ");
 }

@@ -18,13 +18,15 @@ const PAIRS: [iast: string, myanmar: string][] = [
   ["kammaṭṭhāna", "ကမ္မဋ္ဌာန"],
   ["dussa", "ဒုဿ"],
   ["vassāna", "ဝဿာန"],
-  // The tall or short aa follows the Chaṭṭha Saṅgāyana (VRI) text: tall after ခ ဂ ပ ဝ (also at the
-  // end of a stack) and after the stack ဒ္ဓ, short after ဒ, င and any medial.
-  ["cakkhāyatanaṃ", "စက္ခါယတနံ"],
+  // Tall or short aa follows the printed Sixth Synod books: tall after ခ ဂ င ဒ ပ ဝ when there is
+  // no medial, judged by the top consonant of a stack (ပ္ပါ, ဒ္ဓါ but က္ခာ, န္ဓာ).
+  ["cakkhāyatanaṃ", "စက္ခာယတနံ"],
+  ["sikkhā", "သိက္ခာ"],
   ["khippābhiññaṃ", "ခိပ္ပါဘိညံ"],
-  ["upādā", "ဥပါဒာ"],
+  ["upādā", "ဥပါဒါ"],
+  ["dānaṃ", "ဒါနံ"],
   ["dvāyatanāni", "ဒွာယတနာနိ"],
-  ["adoso", "အဒောသော"],
+  ["adoso", "အဒေါသော"],
   ["sammāsaṅkappo", "သမ္မာသင်္ကပ္ပေါ"],
   ["buddhā", "ဗုဒ္ဓါ"],
   ["andhā", "အန္ဓာ"],
