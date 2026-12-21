@@ -102,7 +102,7 @@ function validateMyanmar(input: string): ValidationResult {
         });
       else if (
         char === "\u1039" &&
-        !/[\u1000-\u1021]/u.test(chars[i + 1] ?? "")
+        !/[\u1000-\u1021\u103f]/u.test(chars[i + 1] ?? "")
       )
         issues.push({
           code: "misplaced-sign",
