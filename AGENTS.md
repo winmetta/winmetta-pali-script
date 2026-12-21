@@ -29,5 +29,5 @@ npm run build
 ## 4. Conventions
 
 - Use `mise` (`mise.toml` pins Node `26` and the check tools), Conventional Commits, and run `local-change-review` before committing. Install the hooks once per clone with `just setup`: Markdown, JSON and YAML format, actionlint, type check, gitleaks. CI job `checks` runs the same hooks on every file plus a gitleaks scan of the history, the tests and the build.
-- Publishing to npm is a release and needs the maintainers' approval each time. The package stays `"private": true` until the first release is decided. `.github/workflows/release.yml` stages a release on a `v<version>` tag and a maintainer approves it with 2FA; see `docs/publishing-plan.md`. Never push a release tag or approve a staged package.
+- Publishing to npm is a release and needs the maintainers' approval each time. The package is public from version 0.1.0. `.github/workflows/release.yml` stages a release on a `v<version>` tag and a maintainer approves it with 2FA; see `docs/publishing-plan.md`. Never push a release tag or approve a staged package.
 - Dependabot opens monthly grouped PRs for npm packages and GitHub Actions. Node.js is pinned by hand in `mise.toml` and `.github/workflows/ci.yml`.

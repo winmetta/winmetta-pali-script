@@ -1,7 +1,6 @@
 {
   "name": "@winmetta/pali-script",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Pāḷi script transliteration, validation and typing (IME) for the scripts Theravāda communities use",
   "type": "module",
   "main": "./dist/index.js",
