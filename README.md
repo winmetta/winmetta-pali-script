@@ -10,7 +10,7 @@ It runs in the browser and in Node, with no server.
 
 ## Status
 
-**Transliteration, validation and ASCII typing work for two scripts.** The typing core has no DOM code yet: there is no input field or browser adapter. The package is private and not yet published to npm.
+**Transliteration, validation and ASCII typing work for two scripts.** The typing core has no DOM code yet: there is no input field or browser adapter. Version 0.1.0 is the first release, so expect output rules (such as the tall and short aa in [docs/aa-form.md](docs/aa-form.md)) to change in minor versions until 1.0.
 
 | Script                 | Code   |
 | ---------------------- | ------ |
@@ -18,6 +18,12 @@ It runs in the browser and in Node, with no server.
 | Myanmar (Burmese) Pāḷi | `mymr` |
 
 More scripts (Devanagari, Sinhala, Thai, Khmer, Lao, Tai Tham and others) come later.
+
+## Install
+
+```bash
+npm install @winmetta/pali-script
+```
 
 ## Usage
 
