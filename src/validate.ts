@@ -61,9 +61,19 @@ function validateMyanmar(input: string): ValidationResult {
       index: first,
       char: "",
       message:
-        "marks are not in canonical Unicode order (the text may be Zawgyi or typed in a different order)",
+        "not in canonical Unicode form: marks out of order, or ဥ written where ဉ is meant (the text may be Zawgyi or typed in a different order)",
     });
   }
+  const bad = text.matchAll(
+    /\u103a{2,}|[\u102d\u102e]{2,}|[\u102f\u1030]{2,}|[\u102d\u102e][\u102f\u1030]/gu,
+  );
+  for (const match of bad)
+    issues.push({
+      code: "misplaced-sign",
+      index: match.index,
+      char: match[0],
+      message: `the signs “${match[0]}” cannot be combined`,
+    });
   const chars = [...text];
   let index = 0;
   for (let i = 0; i < chars.length; i++) {

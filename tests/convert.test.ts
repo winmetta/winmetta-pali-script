@@ -90,6 +90,8 @@ describe("validate", () => {
       "non-canonical-order",
     );
     expect(validate("က္", "mymr").valid).toBe(false);
+    expect(validate("က််", "mymr").valid).toBe(false);
+    expect(validate("ကီု", "mymr").valid).toBe(false);
     expect(validate(" ်က", "mymr").valid).toBe(false);
   });
 
