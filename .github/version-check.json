@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "name": "Node.js",
+      "latest": { "source": "node-lts" },
+      "match": "major",
+      "pins": [
+        { "file": "mise.toml", "mise": "node" },
+        {
+          "file": ".github/workflows/ci.yml",
+          "regex": "node-version: \"(\\d+)\"",
+          "label": "ci.yml node-version"
+        },
+        {
+          "file": ".github/workflows/release.yml",
+          "regex": "node-version: \"(\\d+)\"",
+          "label": "release.yml node-version"
+        },
+        { "file": "package.json", "json": ["devDependencies", "@types/node"] }
+      ]
+    }
+  ]
+}

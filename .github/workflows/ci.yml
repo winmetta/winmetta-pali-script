@@ -40,3 +40,5 @@ jobs:
         run: gitleaks git --redact --no-banner
       - run: npm test
       - run: npm run build
+      # Every file the package exports must be in the tarball that would be published.
+      - run: npm run check-pack
