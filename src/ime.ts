@@ -35,15 +35,16 @@ const rules = new Map(IME_RULES.map((rule) => [rule.keys, rule.output]));
  * Apply one typed key to the text before the caret and return the new text before the caret.
  * Use it from a key handler; only the last character is ever changed.
  */
-export function typeKey(before: string, key: string): string {
+export function typeKey(beforeCaret: string, key: string): string {
+  const before = beforeCaret.normalize("NFC");
   if (before.endsWith(IME_ESCAPE)) return before.slice(0, -1) + key;
   if (key === IME_ESCAPE) return before + key;
   const last = before.slice(-1);
   const pair = (last + key).toLowerCase();
   const output = rules.get(pair);
   if (output === undefined) return before + key;
-  // `.t` and the like take their case from the letter, not the dot.
-  const caseSource = last === "." ? key : last;
+  // `.t`, `"n` and `~n` take their case from the letter typed second, not from the mark.
+  const caseSource = /\p{L}/u.test(last) ? last : key;
   const cased =
     caseSource !== caseSource.toLowerCase() ? output.toUpperCase() : output;
   return before.slice(0, -1) + cased;
