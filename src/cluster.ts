@@ -1,4 +1,4 @@
-/** Roman Pāḷi to Myanmar tables and cluster rendering, shared by IAST and Sinhala conversion. */
+/** Roman Pāḷi to Myanmar tables and cluster rendering, used by IAST to Myanmar conversion. */
 
 export const romanToMyanmar: Record<string, string> = {
   kh: "ခ",
