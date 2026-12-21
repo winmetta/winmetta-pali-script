@@ -53,14 +53,10 @@ export const dependentVowels: Record<string, string> = {
   e: "ေ",
 };
 
-/** Plain consonants that take the tall sign: ခ ဂ င ဒ ပ ဝ. Plain င has no printed sample: decided by the Tech Lead. */
-const TALL_PLAIN = ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"];
-/** The only consonant and medial pairs that take the tall sign: ဒွ ခွ ဝှ. Other medials take the short ာ. */
+/** Consonants that take the tall sign: ခ ဂ င ဒ ပ ဝ (plain င has no printed sample: a maintainer decision). */
+const TALL_BASES = ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"];
+/** The only medial pairs that take the tall sign: ဒွ ခွ ဝှ. Other medials take the short ာ. */
 const TALL_MEDIAL = ["ဒွ", "ခွ", "ဝှ"];
-/** Stacks that take the tall sign. Every other stack takes the short ာ, such as က္ခ မ္ပ န္ဓ. */
-const TALL_STACKS = ["ဒဓ", "ပပ", "ဂဂ", "ဒဒ", "ပဖ", "ဂဃ"];
-/** Kinzi clusters that take the tall sign: င်္ခ င်္ဂ. */
-const TALL_KINZI = ["ခ", "ဂ"];
 
 export function renderCluster(consonants: string[], vowel?: string): string {
   const remaining = [...consonants];
@@ -127,13 +123,12 @@ export function renderCluster(consonants: string[], vowel?: string): string {
   if (vowel === undefined) return prefix + cluster + "်";
   if (vowel in dependentVowels)
     return prefix + cluster + dependentVowels[vowel];
-  // Tall ါ (ေါ with ေ) or short ာ (ော), by context. The table follows the printed Sixth Synod
-  // books (docs/aa-form.md); VRI's generated text differs, so it is not the reference.
-  const stack = base + subs.replaceAll("္", "");
-  const tall =
-    (!subs && !med && TALL_PLAIN.includes(base)) ||
-    (!subs && TALL_MEDIAL.includes(base + med)) ||
-    (!med && !prefix && TALL_STACKS.includes(stack)) ||
-    (!med && !!prefix && !subs && TALL_KINZI.includes(base));
+  // Tall ါ (ေါ with ေ) or short ာ (ော), following the printed Sixth Synod books (docs/aa-form.md):
+  // the sign takes the form that suits the letter it sits next to. That is the top consonant of a
+  // stack (ဒ္ဓ and ဒ္ဒ tall, က္ခ and မ္ပ short) and the base under a kinzi (င်္ခ tall). A medial makes
+  // it short, except ဒွ ခွ ဝှ. VRI's generated text differs, so it is not the reference.
+  const tall = med
+    ? !subs && TALL_MEDIAL.includes(base + med)
+    : TALL_BASES.includes(base);
   return prefix + cluster + (vowel === "o" ? "ေ" : "") + (tall ? "ါ" : "ာ");
 }
