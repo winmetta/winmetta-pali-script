@@ -28,7 +28,7 @@ After the package exists: an npm owner of the scope opens npmjs.com, the package
 ## Making a release
 
 1. In a pull request, set the new version in `package.json` and `package-lock.json` (`npm version <version> --no-git-tag-version`). Merge it.
-2. From `main`, push the tag: `git tag v0.1.0 && git push origin v0.1.0`.
+2. From `main`, push the tag: `git tag v<version> && git push origin v<version>`.
 3. Wait for the Release workflow to stage the package, then approve the staged version with 2FA.
 4. Announce only after the package is installable (`npm install @winmetta/pali-script`).
 
