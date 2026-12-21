@@ -1,6 +1,6 @@
 # Publishing `@winmetta/pali-script` to npm (plan)
 
-This is a maintainer plan, not a user guide. Publishing is a public release and needs the maintainers' approval each time. Status (2026-12-21): `0.1.0` was published to npm by a maintainer on 2026-12-21 (no provenance, as it did not come from GitHub Actions). The trusted publisher and the Release workflow have not been used yet.
+This is a maintainer plan, not a user guide. Publishing is a public release and needs the maintainers' approval each time. Status (2026-12-21): `0.1.0` was published to npm by a maintainer on 2026-12-21 (no provenance, as it did not come from GitHub Actions). The trusted publisher is configured but pending validation, and the Release workflow has not been used yet.
 
 ## What is in place
 
@@ -19,11 +19,11 @@ This is what was done, and what to expect if a package under the scope is publis
 4. **Do not run `npm publish` again while it is pending.** The second run fails with `409 Conflict ... Cannot publish over previously staged version`.
 5. Check: `npm view @winmetta/pali-script version` prints `0.1.0`. In an empty folder, `npm install @winmetta/pali-script` and `node --input-type=module -e "import { transliterate } from '@winmetta/pali-script'; console.log(transliterate('buddha', 'iast', 'mymr'))"` prints `ဗုဒ္ဓ`. The registry integrity matched the local tarball's.
 6. **Do not push a `v0.1.0` tag.** The Release workflow would try to stage `0.1.0` again and fail. Tags start with the next release.
-7. Set up the trusted publisher (below) so later releases go through the workflow.
+7. Set up the trusted publisher (below) so later releases go through the workflow, and validate it with the next release.
 
 ## Trusted publisher, one time
 
-After the package exists: an npm owner of the scope opens npmjs.com, the package's Settings, Trusted Publisher: GitHub Actions, organization `winmetta`, repository `winmetta-pali-script`, workflow filename `release.yml`, no environment, and leaves "Allow `npm publish`" and "Allow `npm dist-tag`" **unticked**.
+Set up on 2026-12-21 (the package's Settings, Trusted Publisher: GitHub Actions, organization `winmetta`, repository `winmetta-pali-script`, workflow filename `release.yml`, no environment, permission `npm stage publish` only). npm shows its status as **Pending validation**: "Publish once before Dec 23, 2026, 11:18 AM UTC to validate this configuration". So the first release through the Release workflow (a `v<version>` tag, then approving the staged package) must happen before that time, or the configuration has to be created again. To set it up on another package, an npm owner of the scope opens the package's Settings, Trusted Publisher, and enters the same fields; leave "Allow `npm publish`" and "Allow `npm dist-tag`" unticked.
 
 ## Making a release
 
