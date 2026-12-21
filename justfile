@@ -32,6 +32,11 @@ test:
 typecheck:
     npm run typecheck
 
+# Check that every file the package exports is in the tarball npm would publish (builds first).
+[group('quality')]
+check-pack:
+    npm run check-pack
+
 # Compile to dist/.
 [group('develop')]
 build:
@@ -42,9 +47,9 @@ build:
 lint:
     lefthook run pre-commit --all-files
 
-# Everything CI runs, in CI's order: lint (includes typecheck), secret scan of the history, test, build.
+# Everything CI runs, in CI's order: lint (includes typecheck), secret scan of the history, test, build, package contents.
 [group('quality')]
-check: lint secrets-history test build
+check: lint secrets-history test build check-pack
 
 # Scan staged changes for secrets (needs gitleaks).
 [group('quality')]
