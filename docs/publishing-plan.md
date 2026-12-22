@@ -1,6 +1,6 @@
 # Publishing `@winmetta/pali-script` to npm (plan)
 
-This is a maintainer plan, not a user guide. Publishing is a public release and needs the maintainers' approval each time. Status (2026-12-21): `0.1.0` was published to npm by a maintainer on 2026-12-21 (no provenance, as it did not come from GitHub Actions). The trusted publisher is configured but pending validation, and the Release workflow has not been used yet.
+This is a maintainer plan, not a user guide. Publishing is a public release and needs the maintainers' approval each time. Status (2026-12-21): `0.1.0` was published to npm by a maintainer on 2026-12-21 (no provenance, as it did not come from GitHub Actions). `0.1.1` was released the same day through the Release workflow with trusted publishing: a maintainer approved the staged package with 2FA, and npm has SLSA provenance for it.
 
 ## What is in place
 
@@ -19,17 +19,17 @@ This is what was done, and what to expect if a package under the scope is publis
 4. **Do not run `npm publish` again while it is pending.** The second run fails with `409 Conflict ... Cannot publish over previously staged version`.
 5. Check: `npm view @winmetta/pali-script version` prints `0.1.0`. In an empty folder, `npm install @winmetta/pali-script` and `node --input-type=module -e "import { transliterate } from '@winmetta/pali-script'; console.log(transliterate('buddha', 'iast', 'mymr'))"` prints `ဗုဒ္ဓ`. The registry integrity matched the local tarball's.
 6. **Do not push a `v0.1.0` tag.** The Release workflow would try to stage `0.1.0` again and fail. Tags start with the next release.
-7. Set up the trusted publisher (below) so later releases go through the workflow, and validate it with the next release.
+7. Set up the trusted publisher (below) so later releases go through the workflow, and validate it with the next release (done with `0.1.1`).
 
 ## Trusted publisher, one time
 
-Set up on 2026-12-21 (the package's Settings, Trusted Publisher: GitHub Actions, organization `winmetta`, repository `winmetta-pali-script`, workflow filename `release.yml`, no environment, permission `npm stage publish` only). npm shows its status as **Pending validation**: "Publish once before Dec 23, 2026, 11:18 AM UTC to validate this configuration". So the first release through the Release workflow (a `v<version>` tag, then approving the staged package) must happen before that time, or the configuration has to be created again. To set it up on another package, an npm owner of the scope opens the package's Settings, Trusted Publisher, and enters the same fields; leave "Allow `npm publish`" and "Allow `npm dist-tag`" unticked.
+Set up on 2026-12-21 (the package's Settings, Trusted Publisher: GitHub Actions, organization `winmetta`, repository `winmetta-pali-script`, workflow filename `release.yml`, no environment, permission `npm stage publish` only). When it was new, npm showed it as **Pending validation**: "Publish once before Dec 23, 2026, 11:18 AM UTC to validate this configuration". The first release through the Release workflow, `v0.1.1` ([run 50790100937](https://github.com/winmetta/winmetta-pali-script/actions/runs/50790100937)), went through it on 2026-12-21, before that deadline. The package's Settings page has not been checked since to see what status npm shows. To set it up on another package, an npm owner of the scope opens the package's Settings, Trusted Publisher, and enters the same fields; leave "Allow `npm publish`" and "Allow `npm dist-tag`" unticked. If npm gives the new configuration a deadline like the one above, make a release through the workflow before it.
 
 ## Making a release
 
 1. In a pull request, set the new version in `package.json` and `package-lock.json` (`npm version <version> --no-git-tag-version`). Merge it.
 2. From `main`, push the tag: `git tag v<version> && git push origin v<version>`.
-3. Wait for the Release workflow to stage the package, then approve the staged version with 2FA.
+3. Wait for the Release workflow to stage the package, then approve the staged version with 2FA. A staged package can stay in `validating` for about 5 minutes, and `npm stage approve` returns `409` until that finishes; wait and run it again.
 4. Announce only after the package is installable (`npm install @winmetta/pali-script`).
 
 Pushing a tag and approving are each a public-release decision for the maintainers. Agents do not push release tags or approve staged packages.
