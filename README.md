@@ -10,7 +10,7 @@ It runs in the browser and in Node, with no server.
 
 ## Status
 
-**Transliteration, validation and ASCII typing work for two scripts.** The typing core has no DOM code yet: there is no input field or browser adapter. Version 0.1.0 is the first release, so expect output rules (such as the tall and short aa in [docs/aa-form.md](docs/aa-form.md)) to change in minor versions until 1.0.
+**Transliteration, validation and ASCII typing work for two scripts.** The typing core has no DOM code yet: there is no input field or browser adapter. While the version is `0.x`, output rules (such as the tall and short aa in [docs/aa-form.md](docs/aa-form.md)) may change in minor versions.
 
 | Script                 | Code   |
 | ---------------------- | ------ |
