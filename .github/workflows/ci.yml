@@ -30,7 +30,7 @@ jobs:
           cache: npm
       # The check tools pinned in mise.toml (actionlint, gitleaks, lefthook, markdownlint-cli2, prettier).
       - name: Install the check tools
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
       - run: npm ci
       # Markdown, JSON and YAML format, actionlint and the type check, on every file instead of the staged ones.
       - name: Run the pre-commit checks on every file
